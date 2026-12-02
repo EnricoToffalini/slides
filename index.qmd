@@ -91,8 +91,10 @@ sortKey = ifelse(is.na(slides$yy), 0, slides$yy) * 1e4 +
 slides = slides[order(-sortKey), ]
 
 # formato (PDF / HTML)
-ext = tolower(tools::file_ext(sub("[?#].*$", "", slides$Link)))
-slides$Format = ifelse(ext == "pdf", "PDF", ifelse(ext %in% c("html", "htm"), "HTML", "Link"))
+url = sub("[?#].*$", "", slides$Link)
+ext = tolower(tools::file_ext(url))
+isHtml = ext %in% c("html", "htm") | grepl("^https?://[^/]+[.]github[.]io/.*/$", url)
+slides$Format = ifelse(ext == "pdf", "PDF", ifelse(isHtml, "HTML", "Link"))
 
 # QR code come SVG compatti in qr/, nome derivato dal link (rigenerati a ogni render,
 # quindi sempre aggiornati; i file obsoleti in qr/ vengono rimossi)
